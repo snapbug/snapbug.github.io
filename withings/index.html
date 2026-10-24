@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Returning to Charted…</title>
+<p id="msg">Returning to Charted…</p>
+<script>
+  // Withings redirects here with ?code=…&state=…; hand both to the app.
+  var target = "charted://withings-callback" + location.search;
+  document.getElementById("msg").innerHTML =
+    'Returning to Charted… <a href="' + target.replace(/"/g, "&quot;") + '">Tap here if nothing happens</a>';
+  location.replace(target);
+</script>
